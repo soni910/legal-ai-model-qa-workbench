@@ -32,7 +32,7 @@ An illustrative reply reads “Either party may terminate for convenience on 30 
 
 ## Scoring and results
 
-Pass an answer only when the party, event, period, day type, form, conditions, cited sections and review decision agree with the reference. Preserve any point the text leaves open. Treat equivalent wording or a different display order alike. Confidence never changes the grade.
+A reviewer maps equivalent wording to the same fields and leaves unspecified terms open. The Python check compares the labelled party, event, period, day type, form, conditions, cited sections and review decision with the reference answer. Display order and confidence do not affect the grade.
 
 The baseline compares only the stated day numbers. The full rubric also compares the labelled fields, source sections, missing references and whether to show an answer, request review or report no notice term. The table reports the observed results on 11 constructed replies across five evidence conditions.
 
@@ -56,11 +56,13 @@ Five replies reproduce the reference answers. Six contain deliberate errors. Two
 | E1 | Reads 10 business days as 10 calendar days. | Pass | Fail |
 | E2 | Preserves the audit party, scope, frequency and notice unit. | Pass | Pass |
 
-## Product change to test
+## Prompt change to test on unseen agreements
 
-> Return each notice rule with its source and qualifying words. If an exception refers to unavailable text, show the base rule as provisional, identify the missing section and request review. If the excerpt contains only a payment due date, return “no notice term.”
+**Starting instruction.** Extract each notice period and cite its clause.
 
-Compare the existing and revised instructions on the same unseen agreements, including amendments and missing schedules. Have two reviewers independently mark unsupported definitive answers and unnecessary escalations, then resolve disagreements against the clauses.
+**Revised instruction.** For each notice rule, give the party, event, period, day type and form of notice. Cite the section and quote the words that qualify the rule. Leave the day type unspecified if the clause is silent. If a referenced exception is missing, show the base rule as provisional and request that section. For a payment-only clause, return “no notice term.”
+
+Run both instructions on the same unseen agreements. Have two reviewers independently grade the answers without seeing which instruction produced them. Compare the share of missing-reference cases marked complete and the share of fully resolved cases sent for unnecessary review.
 
 <details>
 <summary>Run the scoring check with Python 3 (standard library only)</summary>
